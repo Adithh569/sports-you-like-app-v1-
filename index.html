@@ -1,0 +1,87 @@
+<html>
+	
+	<head>
+		<title>Sports you like app </title>
+		<style>
+			*{   font-size:50px; text-align:center; }
+				body{background-color:azure;}
+				input[type = checkbox]{width 2%;height:0.5em; margin-left:2%;}
+		</style>
+
+
+	</head>
+
+		<body>
+			<h1>Sports You Like App </h1>
+
+			<form onsubmit="send_wa(event)">
+				<lable>Name</lable>
+				<input type="text" id="id_name" 
+				placeholder="Enter your Name "/>
+				<br/><br/>
+				<lable>Select All That Apply</lable>
+				<br/>
+				<input type="checkbox" id="id_chess"/>Chess
+				<input type="checkbox" id="id_carrom"/>Carrom
+				<input type="checkbox" id="id_cricket"/>Cricket
+				<br/><br/>
+				<input type="submit"  value="Send via whatsApp"/>
+
+				
+			</form>
+
+				<h2 id="id_msg"></h2>
+
+			<script>
+
+				function send_wa(event)
+				{
+					event.preventDefault();
+					let name=document.getElementById("id_name");
+					let chess=document.getElementById("id_chess");
+					let cricket=document.getElementById("id_cricket");
+					let carrom=document.getElementById("id_carrom");
+					let msg=document.getElementById("id_msg");
+
+					if(name.value==="")
+					{
+						alert("name cannot be empty");
+						msg.textContent="";
+						name.focus();
+						return;
+	                                }
+
+					if(!name.value.match("^[A-Za-z ]+$"))							                        {
+						alert("name shud contain only alphabets");
+						msg.textContent="";
+						name.focus();
+						return;
+					}
+
+					let choice="";
+					if(chess.checked)
+						choice=choice+"Chess";
+					if(carrom.checked)
+						choice=choice+"Carrom";
+					if(cricket.checked)
+						choice=choice+"Cricket";
+
+				
+					if(choice==="")
+						choice="i don't like any sport";
+					msg.textContent=name.value+" "+choice;
+
+
+
+					let res=name.value+" "+choice;
+					let phone="918369084928";
+					let url="https://wa.me/"+phone+"?text="+encodeURIComponent(res);
+					window.open(url);				
+				}
+			</script>
+
+
+		</body>
+
+
+</html>
